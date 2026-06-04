@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canvas Fireworks</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <div id="controls">
+    <button id="launchBtn">🎆 Launch</button>
+    <button id="burstBtn">💥 Burst</button>
+    <span class="badge" id="particleCount">0 particles</span>
+  </div>
+
+  <script src="src/fireworks.js"></script>
+  <script>
+    (() => {
+      const canvas = document.getElementById('canvas');
+      const particleCount = document.getElementById('particleCount');
+      const engine = new FireworksEngine.Engine(canvas);
+
+      engine.start();
+
+      // Update particle counter
+      setInterval(() => {
+        particleCount.textContent = `${engine.particles.length + engine.rockets.length} particles`;
+      }, 200);
+
+      // Launch button — click at mouse position
+      document.getElementById('launchBtn').addEventListener('click', () => {
+        const x = engine.canvas.width * 0.2 + Math.random() * engine.canvas.width * 0.6;
+        const y = engine.canvas.height * 0.1 + Math.random() * engine.canvas.height * 0.4;
+        engine.launchRocket(x, y);
+      });
+
+      // Burst button — launch 5 rockets in quick succession
+      document.getElementById('burstBtn').addEventListener('click', () => {
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => {
+            const x = engine.canvas.width * 0.1 + Math.random() * engine.canvas.width * 0.8;
+            const y = engine.canvas.height * 0.1 + Math.random() * engine.canvas.height * 0.4;
+            engine.launchRocket(x, y);
+          }, i * 120);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
